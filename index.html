@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HackathonRL — Panel de Gestión</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">HRL</span>
+      <div>
+        <h1>Hackathon URL</h1>
+        <p class="muted small">Panel de gestión — Universidad Rafael Landívar</p>
+      </div>
+    </div>
+    <nav>
+      <button id="nav-equipos" data-view="equipos" class="active">Equipos</button>
+      <button id="nav-desafios" data-view="desafios">Desafíos</button>
+      <button id="nav-entregas" data-view="entregas">Entregas</button>
+      <button id="nav-evaluaciones" data-view="evaluaciones">Evaluaciones</button>
+      <button id="nav-chat" data-view="chat">🤖 HackaBot</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- VISTA: EQUIPOS -->
+    <section id="view-equipos" class="view">
+      <h2>Equipos</h2>
+      <form id="form-equipo" class="inline-form">
+        <input id="input-nombre-equipo" type="text" placeholder="Nombre del equipo" required />
+        <button type="submit">Registrar equipo</button>
+      </form>
+      <div id="lista-equipos" class="grid"></div>
+    </section>
+
+    <!-- VISTA: DESAFÍOS -->
+    <section id="view-desafios" class="view hidden">
+      <h2>Desafíos</h2>
+      <form id="form-desafio" class="stack-form">
+        <input id="input-titulo-desafio" type="text" placeholder="Título del desafío" required />
+        <textarea id="input-desc-desafio" placeholder="Descripción" required></textarea>
+        <textarea id="input-rubrica-desafio" placeholder="Rúbrica de evaluación"></textarea>
+        <button type="submit">Publicar desafío</button>
+      </form>
+      <div id="lista-desafios" class="grid"></div>
+    </section>
+
+    <!-- VISTA: ENTREGAS -->
+    <section id="view-entregas" class="view hidden">
+      <h2>Entregas</h2>
+      <form id="form-entrega" class="inline-form">
+        <select id="select-equipo-entrega" required></select>
+        <select id="select-desafio-entrega" required></select>
+        <input id="input-repo-entrega" type="url" placeholder="URL del repositorio (GitHub)" required />
+        <button type="submit">Enviar proyecto</button>
+      </form>
+      <div id="lista-entregas" class="grid"></div>
+    </section>
+
+    <!-- VISTA: EVALUACIONES -->
+    <section id="view-evaluaciones" class="view hidden">
+      <h2>Evaluaciones</h2>
+      <form id="form-evaluacion" class="inline-form">
+        <select id="select-entrega-evaluacion" required>
+          <option value="" disabled selected>Seleccione una entrega...</option>
+        </select>
+        <input id="input-puntuacion" type="number" min="0" max="100" step="0.01" placeholder="Puntuación" required />
+        <input id="input-comentarios" type="text" placeholder="Comentarios" />
+        <button type="submit">Registrar evaluación</button>
+      </form>
+      <div id="lista-evaluaciones" class="grid"></div>
+    </section>
+
+    <!-- VISTA: CHAT DEL AGENTE -->
+    <section id="view-chat" class="view hidden">
+      <h2>HackaBot — Asistente virtual</h2>
+      <div class="chat-window">
+        <div id="chat-body" class="chat-body"></div>
+        <form id="chat-form" class="chat-input-row">
+          <input id="chat-input" type="text" placeholder="Escribe tu pregunta... (ej. 'estado de mi equipo <id>')" autocomplete="off" />
+          <button type="submit">Enviar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="muted small">Proyecto académico — Serie III, Evaluación Parcial de Programación Web, URL</p>
+  </footer>
+
+  <!-- Cliente de Supabase vía CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
